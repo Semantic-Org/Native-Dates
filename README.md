@@ -63,7 +63,7 @@ Expect more small, plain libraries in the coming months held to the same princip
 - **Byte Budget** - Ship the smallest thing that covers the feature set you need, and [spend every byte cautiously](ai/contributing/budget.md).
 - **Performance** - Measure with rigorous tools like [Tachometer](https://github.com/google/tachometer), benchmarking every changeset against prior version and other similar open source libraries
 - **Web Standards** - Use the best parts of the web platform as they ship, help people adopt the parts that are difficult to work with or realize for their value and make them easier to use.
-- **Agent Collaboration** - Clear, public processes for [adjudicating design decisions](ai/contributing/decisions.md), tracking upcoming features](/) that both humans and agents can participate in.
+- **Agent Collaboration** - Clear, public processes for [adjudicating design decisions](ai/contributing/decisions.md), [tracking upcoming features](ai/contributing/plan/roadmap.md) that both humans and agents can participate in.
 - **Legibility** - Author [simple](ai/contributing/standards/lessons/simplicity-lessons.md), [legible](ai/contributing/standards/lessons/naming-lessons.md), internally consistent APIs so developers can spend time thinking about what they intend to build not how to use what you've built.
 
 ## License
