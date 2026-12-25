@@ -184,6 +184,47 @@ describe.each([
 describe.each([
   '@native-dates/polyfill',
   '@native-dates/polyfill/sync',
+])('%s with Intl.Locale data under its older weekInfo and timeZones names', (entry) => {
+  const names = { getWeekInfo: 'weekInfo', getTimeZones: 'timeZones' };
+  const natives = Object.getOwnPropertyDescriptors(Intl.Locale.prototype);
+
+  // Node 20-23 have the accessors and lack the methods
+  beforeEach(() => {
+    for (const [method, accessor] of Object.entries(names)) {
+      delete Intl.Locale.prototype[method];
+      Object.defineProperty(Intl.Locale.prototype, accessor, { get: natives[method].value, configurable: true });
+    }
+  });
+
+  afterEach(() => {
+    for (const [method, accessor] of Object.entries(names)) {
+      delete Intl.Locale.prototype[accessor];
+      Object.defineProperty(Intl.Locale.prototype, method, natives[method]);
+    }
+  });
+
+  it('starts weeks and marks weekends by locale', async () => {
+    await import(entry);
+    const { date, weekdayNames } = await import('native-dates');
+    const friday = date('2026-11-20');
+    expect(friday.locale('en-US').startOf('week').toString()).toBe('2026-11-15');
+    expect(friday.locale('de-DE').startOf('week').toString()).toBe('2026-11-16');
+    expect(weekdayNames('short', undefined, 'en-US')[0]).toBe('Sun');
+    expect(friday.locale('ar-SA').isWeekend()).toBe(true);
+  });
+
+  it("resolves a shared zone abbreviation like 'CST' to the locale's country", async () => {
+    await import(entry);
+    const { datetime } = await import('native-dates');
+    await import('@native-dates/plugins/zones');
+    const meeting = datetime('2026-07-01T09:00', { zone: 'CST', locale: 'zh-CN' });
+    expect(meeting.toJSON()).toBe('2026-07-01T01:00:00.000Z');
+  });
+});
+
+describe.each([
+  '@native-dates/polyfill',
+  '@native-dates/polyfill/sync',
 ])('%s with native globalThis.Temporal', (entry) => {
   it('preserves native globalThis.Temporal and Intl.DurationFormat', async () => {
     await import(entry);

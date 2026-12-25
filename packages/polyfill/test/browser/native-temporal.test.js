@@ -11,5 +11,6 @@ describe('@native-dates/polyfill in a browser with native Temporal', () => {
     expect(Intl.DurationFormat).toBe(nativeDurationFormat);
     expect(resources.some((url) => url.includes('temporal-polyfill'))).toBe(false);
     expect(resources.some((url) => url.includes('duration-format'))).toBe(false);
+    expect(resources.some((url) => url.includes('locale-info'))).toBe(false);
   });
 });

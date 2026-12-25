@@ -44,6 +44,7 @@
     "index.js",
     "sync.js",
     "duration-format.js",
+    "locale-info.js",
     "index.d.ts",
     "README.md",
     "LICENSE"

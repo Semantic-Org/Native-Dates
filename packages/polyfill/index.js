@@ -7,3 +7,7 @@ if (!Intl.DurationFormat) {
   const { installDurationFormat } = await import('./duration-format.js');
   installDurationFormat();
 }
+if (!('getWeekInfo' in Intl.Locale.prototype)) {
+  const { installLocaleInfo } = await import('./locale-info.js');
+  installLocaleInfo();
+}
