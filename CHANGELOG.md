@@ -2,6 +2,12 @@
 
 Note: To simplify versioning all subpackages like the polyfill and plugins are published in lockstep with `native-dates`.
 
+## v1.2.0 (2026-12-25)
+
+### Features
+
+- Add `configure({ weekend })` override ([#141](https://github.com/Semantic-Org/Native-Dates/pull/141))
+
 ## v1.1.1 (2026-11-25)
 
 ### Bug Fixes
