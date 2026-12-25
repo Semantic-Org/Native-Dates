@@ -1,5 +1,5 @@
 ---
-source: "84e8bf9a4705"
+source: "84caa1f9d639"
 title: インストール
 lede: コマンド1つで Native Dates を導入できます。Safari や旧バージョンの Node 向けポリフィルも用意しています。
 ---
@@ -33,7 +33,7 @@ standup.format('YYYY-MM-DD HH:mm'); // '2026-11-16 09:30'
 
 Native Dates は、実行環境に組み込まれた `Temporal` と `Intl` API の上で直接動作します。最新版の Chrome、Edge、Firefox、Node 26 以降、Deno、Bun では追加パッケージ不要です。
 
-Safari、旧バージョンのブラウザ、Node 22〜25 を対象とする場合は、ポリフィルと `temporal-polyfill` をあわせてインストールしてください。
+Safari、旧バージョンのブラウザ、Node 20〜25 を対象とする場合は、ポリフィルと `temporal-polyfill` をあわせてインストールしてください。
 
 ```bash
 npm i @native-dates/polyfill temporal-polyfill
@@ -54,7 +54,7 @@ const launch = today().plus(30, 'days');
 
 :::details[旧ランタイムでの互換性に関する注意点]
 - **同期読み込み**：インポートしたモジュールがトップレベル `await` の完了前に日付を評価する場合は、代わりに `@native-dates/polyfill/sync` をインポートしてください。
-- **Node 22〜23 での期間フォーマット**：`@native-dates/polyfill` には依存関係ゼロの `Intl.DurationFormat` フォールバックが含まれており、Node 22〜23 でも [`Duration.format()`](/api/duration/#format) と `Duration.text` が動作します（ブラウザおよび Node 24 以降には標準搭載されているためダウンロードされません）。
+- **Node 20〜23 での期間フォーマット**：`@native-dates/polyfill` には依存関係ゼロの `Intl.DurationFormat` フォールバックが含まれており、Node 20〜23 でも [`Duration.format()`](/api/duration/#format) と `Duration.text` が動作します（ブラウザおよび Node 24 以降には標準搭載されているためダウンロードされません）。
 :::
 
 続いて、[カスタマイズ](/guides/customization/) でアプリ全体のデフォルト設定やオプションプラグインの追加方法を確認してください。

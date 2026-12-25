@@ -1,5 +1,5 @@
 ---
-source: 84e8bf9a4705
+source: "84caa1f9d639"
 title: Установка
 lede: Подключите Native Dates одной командой — с опциональным полифилом для Safari и старых версий Node.
 ---
@@ -33,7 +33,7 @@ standup.format('YYYY-MM-DD HH:mm'); // '2026-11-16 09:30'
 
 Native Dates напрямую использует встроенные API платформы `Temporal` и `Intl`. Актуальным версиям Chrome, Edge, Firefox, Node 26+, Deno и Bun ничего дополнительного не требуется.
 
-Для Safari, более старых браузеров и Node 22–25 установите полифил вместе с `temporal-polyfill`:
+Для Safari, более старых браузеров и Node 20–25 установите полифил вместе с `temporal-polyfill`:
 
 ```bash
 npm i @native-dates/polyfill temporal-polyfill
@@ -54,7 +54,7 @@ const launch = today().plus(30, 'days');
 
 :::details[Примечания по совместимости со старыми средами выполнения]
 - **Синхронная загрузка:** если импортируемый модуль вычисляет даты на этапе загрузки до завершения `await` верхнего уровня, импортируйте `@native-dates/polyfill/sync`.
-- **Форматирование длительностей в Node 22–23:** `@native-dates/polyfill` включает встроенную резервную реализацию `Intl.DurationFormat` без зависимостей, поэтому [`Duration.format()`](/api/duration/#format) и `Duration.text` работают и в Node 22–23 (браузеры и Node 24+ поддерживают этот API нативно и никогда не загружают полифил).
+- **Форматирование длительностей в Node 20–23:** `@native-dates/polyfill` включает встроенную резервную реализацию `Intl.DurationFormat` без зависимостей, поэтому [`Duration.format()`](/api/duration/#format) и `Duration.text` работают и в Node 20–23 (браузеры и Node 24+ поддерживают этот API нативно и никогда не загружают полифил).
 :::
 
 Далее прочитайте руководство [Настройка](/guides/customization/), чтобы задать значения по умолчанию и подключить дополнительные плагины.
