@@ -12,6 +12,14 @@ Note: To simplify versioning all subpackages like the polyfill and plugins are p
 
 - Add `configure({ weekend })` override ([#141](https://github.com/Semantic-Org/Native-Dates/pull/141))
 
+### Bug Fixes
+
+- **polyfill:** Follow locale week starts, weekends, and shared zone abbreviations like `CST` on Node 20–23, which always used Monday weeks and Saturday/Sunday weekends ([#144](https://github.com/Semantic-Org/Native-Dates/pull/144))
+
+### Agent Skills
+
+- **skills:** Correct Node Range for Polyfill ([#145](https://github.com/Semantic-Org/Native-Dates/pull/145))
+
 ## v1.1.1 (2026-11-25)
 
 ### Bug Fixes
