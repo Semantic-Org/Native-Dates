@@ -1,5 +1,5 @@
 ---
-source: "e011cab2c85c"
+source: "a9d960e3b502"
 title: configure()
 lede: Lee o actualiza los valores predeterminados del proceso para la zona horaria, el locale, el inicio de la semana, los formatos, los nombres de días y ordinales, y los plugins.
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// restablece la zona horaria, el locale y el inicio de semana del entorno
-configure({ zone: null, locale: null, weekStart: null });
+// restablece la zona horaria y el locale del entorno, y las reglas de semana del locale
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **Parámetros**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: Primer día de la semana para límites semanales y `weekdayNames()`, como nombre de día en inglés o número del 1 (lunes) al 7 (domingo). Si se omite o es `null`, sigue el locale activo.
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "Días de fin de semana usados por `isWeekend()`, `isWeekday()` y `DateRange.count('weekdays' | 'weekends')`. Prevalece sobre `.locale()` de cada instancia; pasa `[]` para ningún día de fin de semana o `null` para seguir el locale."
+      description: "Días de fin de semana usados por `isWeekend()`, `isWeekday()` y `DateRange.count('weekdays' | 'weekends')`. Si se definen, prevalecen sobre el `.locale()` de cada instancia; pasa `[]` para no tener días de fin de semana o `null` para seguir el locale."
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: "Etiquetas personalizadas de días de la semana indexadas por locale, anchura (`narrow`, `short` o `long`) y nombre de día en inglés. Las etiquetas regionales se superponen al idioma base y un valor vacío restablece los nombres del entorno."

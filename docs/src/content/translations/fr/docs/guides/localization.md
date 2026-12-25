@@ -1,5 +1,5 @@
 ---
-source: 7b49470321d3
+source: "836df846fdd0"
 title: Localisation
 lede: Choisissez entre la locale par défaut du navigateur, un réglage global d’application, une locale portée par une valeur ou une surcharge ponctuelle.
 ---
@@ -179,6 +179,15 @@ const friday = date('2026-11-20');
 
 friday.locale('en-US').isWeekend(); // false
 friday.locale('ar-SA').isWeekend(); // true
+```
+
+Définissez `weekend` dans [`configure()`](/api/configure/) lorsqu’une application a besoin de règles de jours ouvrés identiques pour toutes les locales, même pour des valeurs formatées avec `.locale()` pour une autre région. Passez un tableau de noms de jours en anglais ou de numéros ISO (ou `[]` pour une semaine ouvrée de sept jours), puis `null` pour suivre à nouveau la locale :
+
+```js
+configure({ weekend: ['saturday', 'sunday'] });
+
+friday.locale('ar-SA').isWeekend(); // false
+configure({ weekend: null });
 ```
 
 ## Noms de jours et ordinaux personnalisés

@@ -1,5 +1,5 @@
 ---
-source: df57e2243cc3
+source: "064fed63b726"
 title: CalendarDate
 lede: 시각과 시간대 정보가 없는 달력 날짜.
 ---
@@ -534,7 +534,7 @@ wed.isSame('2026-09-06', 'week', 'monday'); // false
 |---|---|---|
 | `isToday(zone?)`, `isTomorrow(zone?)`, `isYesterday(zone?)` | `boolean` | 지정한 시간대 또는 기본 시간대에서 오늘·내일·어제와 일치하는지 여부. |
 | `isPast(zone?)`, `isFuture(zone?)` | `boolean` | 지정한 시간대 또는 기본 시간대에서 오늘보다 과거인지 또는 미래인지 여부. |
-| `isWeekday()`, `isWeekend()` | `boolean` | 활성 로케일 기준 평일·주말 여부(예: `en-US`는 토·일, `ar-SA`는 금·토). |
+| `isWeekday()`, `isWeekend()` | `boolean` | [`configure({ weekend })`](/api/configure/) 설정 또는 활성 로케일 기준 평일·주말 여부(예: `en-US`는 토·일, `ar-SA`는 금·토). |
 | `isLeapYear()` | `boolean` | 이 날짜의 연도가 366일(윤년)인지 여부. |
 
 ## 기간과 범위 측정

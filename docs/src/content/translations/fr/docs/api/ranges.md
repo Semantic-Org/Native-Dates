@@ -1,5 +1,5 @@
 ---
-source: 9606dd7fa967
+source: "2c52626a6bcb"
 title: Plages
 lede: Des plages entre deux dates, deux instants ou deux heures du jour, avec inclusion, chevauchement et itération par pas.
 ---
@@ -363,7 +363,7 @@ timeRange('22:00', '02:00').every(1, 'hour').map(String);
 dateRange.count(kind?): number
 ```
 
-Compte les jours calendaires à l’intérieur d’une [`DateRange`](#daterange) sans allouer d’instances de dates intermédiaires. Passez un mot-clé ou un nom de jour de la semaine en anglais : `'days'` (par défaut), `'weekdays'`, `'weekends'`, ou un jour au singulier, en abrégé ou au pluriel (comme `'monday'`, `'mon'` ou `'mondays'`). `'weekdays'` et `'weekends'` suivent les jours de week-end de la locale active.
+Compte les jours calendaires à l’intérieur d’une [`DateRange`](#daterange) sans allouer d’instances de dates intermédiaires. Passez un mot-clé ou un nom de jour de la semaine en anglais : `'days'` (par défaut), `'weekdays'`, `'weekends'`, ou un jour au singulier, en abrégé ou au pluriel (comme `'monday'`, `'mon'` ou `'mondays'`). `'weekdays'` et `'weekends'` suivent [`configure({ weekend })`](/api/configure/) s’il est défini, sinon les jours de week-end de la locale active.
 
 **Paramètres**
 

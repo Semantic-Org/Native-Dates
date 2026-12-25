@@ -1,5 +1,5 @@
 ---
-source: cd25f69b961f
+source: "70728d4ab52b"
 title: الأخطاء
 lede: كل مدخل غير صالح أو عملية غير مدعومة ترمي كائن Error قياسيًا يحمل رمز خطأ ثابتًا مقروءًا برمجيًا.
 ---
@@ -115,6 +115,7 @@ duration('whenever', { loose: true }); // null
 | `unknownSetting` | `configure()` | مفتاح إعداد مُمرَّر إلى `configure()` غير معروف. |
 | `unknownWidth` | `configure()` | إدخال `weekdayNames` يحدّد عرض تسمية غير `narrow` أو `short` أو `long`، أو يُغفل عرض التسمية. |
 | `unknownZone` | الدوال المصنعية، `in()`، `configure()` | معرّف منطقة زمنية IANA غير معروف، أو منطقة ليست سلسلة نصية، أو إزاحة UTC غير صالحة الصيغة. |
+| `invalidWeekend` | `configure()` | قيمة `weekend` ليست مصفوفة من أيام الأسبوع ولا `null`. |
 | `invalidZoneAliases` | `configure()` | قيمة `zoneAliases` ليست كائنًا عاديًا ولا `null`. |
 | `unknownLocale` | `locale()`، الدوال المصنعية، `format()`، `monthNames()`، `weekdayNames()`، `configure()` | احتواء وسم الإعداد المحلي أو قائمة الوسوم أو ترويسة `Accept-Language` على وسم غير صالح. |
 | `unknownFormat` | `format()`، `monthNames()`، `weekdayNames()` | مواصفة تنسيق أو خيارات `Intl` غير صالحة، أو نمط مدة أو تسمية غير مدعوم، أو رموز غير معروفة أو ملتصقة خارج `[brackets]`. |

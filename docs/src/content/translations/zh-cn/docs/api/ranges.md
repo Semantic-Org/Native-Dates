@@ -1,5 +1,5 @@
 ---
-source: "9606dd7fa967"
+source: "2c52626a6bcb"
 title: 范围
 lede: 两个日历日期、具体时刻或时钟时间之间的跨度，支持包含检测、重叠判断与步进遍历。
 ---
@@ -363,7 +363,7 @@ timeRange('22:00', '02:00').every(1, 'hour').map(String);
 dateRange.count(kind?): number
 ```
 
-统计 [`DateRange`](#daterange) 内的日历天数，且不会额外创建中间日期实例。可传入 `'days'`（默认值）、`'weekdays'`、`'weekends'`，或 `'mondays'` 这类星期名称。`'weekdays'` 与 `'weekends'` 会遵循当前区域的周末定义。
+统计 [`DateRange`](#daterange) 内的日历天数，且不会额外创建中间日期实例。可传入 `'days'`（默认值）、`'weekdays'`、`'weekends'`，或 `'mondays'` 这类英文星期名称。`'weekdays'` 与 `'weekends'` 优先遵循 [`configure({ weekend })`](/api/configure/) 的设置，未设置时遵循当前区域的周末定义。
 
 **参数**
 
@@ -371,7 +371,7 @@ dateRange.count(kind?): number
 - name: kind
   type: string
   default: "'days'"
-  description: "`'days'`、`'weekdays'`、`'weekends'`，或星期名称（如 `'mondays'`）。"
+  description: "`'days'`、`'weekdays'`、`'weekends'`，或英文星期名称（如 `'mondays'`）。"
 ```
 
 **返回值**

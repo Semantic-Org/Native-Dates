@@ -1,5 +1,5 @@
 ---
-source: cd25f69b961f
+source: "70728d4ab52b"
 title: 오류
 lede: 유효하지 않은 입력이나 지원하지 않는 연산은 기계가 판독할 수 있는 오류 코드를 담은 표준 Error를 던집니다.
 ---
@@ -115,6 +115,7 @@ duration('whenever', { loose: true }); // null
 | `unknownSetting` | `configure()` | `configure()`에 전달한 설정 키를 인식할 수 없는 경우. |
 | `unknownWidth` | `configure()` | `weekdayNames` 항목에 `narrow`, `short`, `long` 외의 너비가 지정되었거나 너비가 누락된 경우. |
 | `unknownZone` | 팩토리 함수, `in()`, `configure()` | 알 수 없는 IANA 시간대 ID, 문자열이 아닌 시간대, 또는 형식이 잘못된 UTC 오프셋인 경우. |
+| `invalidWeekend` | `configure()` | `weekend`가 요일 배열도 `null`도 아닌 경우. |
 | `invalidZoneAliases` | `configure()` | `zoneAliases`가 일반 객체도 `null`도 아닌 경우. |
 | `unknownLocale` | `locale()`, 팩토리 함수, `format()`, `monthNames()`, `weekdayNames()`, `configure()` | 로케일 태그, 태그 목록 또는 `Accept-Language` 헤더에 유효하지 않은 로케일 태그가 포함된 경우. |
 | `unknownFormat` | `format()`, `monthNames()`, `weekdayNames()` | 유효하지 않은 포맷 지정·`Intl` 옵션, 지원하지 않는 기간·레이블 스타일, 또는 `[대괄호]` 바깥에 인식할 수 없거나 붙어 있는 토큰이 있는 경우. |

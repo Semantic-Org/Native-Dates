@@ -1,5 +1,5 @@
 ---
-source: 62b87452c7ee
+source: "2cf212020c94"
 title: DateTime
 lede: Un instant précis, observé dans un fuseau horaire.
 ---
@@ -643,7 +643,7 @@ Vérifications sans argument évaluées dans le fuseau horaire de l’instance :
 |---|---|---|
 | `isPast()`, `isFuture()` | `boolean` | Indique si cet instant est antérieur ou postérieur à l’instant courant. |
 | `isToday()`, `isTomorrow()`, `isYesterday()` | `boolean` | Indique si la date calendaire locale correspond à aujourd’hui, demain ou hier dans ce fuseau horaire. |
-| `isWeekday()`, `isWeekend()` | `boolean` | Jour ouvré ou jour de week-end selon la locale active, comme samedi et dimanche en `en-US` ou vendredi et samedi en `ar-SA`. |
+| `isWeekday()`, `isWeekend()` | `boolean` | Jour ouvré ou jour de week-end selon [`configure({ weekend })`](/api/configure/) ou la locale active, comme samedi et dimanche en `en-US` ou vendredi et samedi en `ar-SA`. |
 | `isLeapYear()` | `boolean` | Indique si l’année locale est bissextile. |
 
 ## Mesurer le temps

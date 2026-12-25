@@ -1,5 +1,5 @@
 ---
-source: "62b87452c7ee"
+source: "2cf212020c94"
 title: DateTime
 lede: 带时区的具体时间点。
 ---
@@ -643,7 +643,7 @@ lateUtc.isSame(la, 'day'); // false（UTC 时间 11 月 17 日与 11 月 16 日�
 |---|---|---|
 | `isPast()`、`isFuture()` | `boolean` | 该时间点是否早于或晚于当前时间。 |
 | `isToday()`、`isTomorrow()`、`isYesterday()` | `boolean` | 该时区下的当地日历日期是否为今天、明天或昨天。 |
-| `isWeekday()`、`isWeekend()` | `boolean` | 按当前区域设置是否为工作日或周末，例如 `en-US` 的周六、周日，或 `ar-SA` 的周五、周六。 |
+| `isWeekday()`、`isWeekend()` | `boolean` | 按 [`configure({ weekend })`](/api/configure/) 或当前区域设置判断是否为工作日或周末，例如 `en-US` 的周六、周日，或 `ar-SA` 的周五、周六。 |
 | `isLeapYear()` | `boolean` | 当地年份是否为闰年。 |
 
 ## 度量时间

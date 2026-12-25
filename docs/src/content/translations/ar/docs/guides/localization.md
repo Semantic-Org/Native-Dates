@@ -1,5 +1,5 @@
 ---
-source: 7b49470321d3
+source: "836df846fdd0"
 title: التوطين
 lede: اختر بين الإعداد المحلي الافتراضي للمتصفح، أو إعداد عام للتطبيق، أو إعداد محلي مرتبط بالقيمة، أو تجاوز لاستدعاء واحد.
 ---
@@ -179,6 +179,15 @@ const friday = date('2026-11-20');
 
 friday.locale('en-US').isWeekend(); // false
 friday.locale('ar-SA').isWeekend(); // true
+```
+
+اضبط `weekend` في [`configure()`](/api/configure/) عندما يحتاج التطبيق إلى قواعد ثابتة لأيام العمل عبر كل الإعدادات المحلية، حتى للقيم المنسّقة عبر `.locale()` لإقليم آخر. مرّر مصفوفة بأسماء أيام الأسبوع بالإنجليزية أو بأرقام ISO (أو `[]` لأسبوع عمل من سبعة أيام)، ومرّر `null` للعودة إلى اتباع الإعداد المحلي:
+
+```js
+configure({ weekend: ['saturday', 'sunday'] });
+
+friday.locale('ar-SA').isWeekend(); // false
+configure({ weekend: null });
 ```
 
 ## تخصيص أسماء أيام الأسبوع والأعداد الترتيبية

@@ -1,5 +1,5 @@
 ---
-source: "cd25f69b961f"
+source: "70728d4ab52b"
 title: Erros
 lede: Toda entrada inválida ou operação sem suporte lança um Error padrão com um código legível por máquina.
 ---
@@ -115,6 +115,7 @@ Erros `RangeError` indicam que um valor não pode ser interpretado, está fora d
 | `unknownSetting` | `configure()` | Chave de configuração passada para `configure()` não reconhecida. |
 | `unknownWidth` | `configure()` | Uma entrada em `weekdayNames` informa uma largura diferente de `narrow`, `short` ou `long`, ou omite a largura. |
 | `unknownZone` | Fábricas, `in()`, `configure()` | ID de fuso horário IANA desconhecido, fuso que não é string ou deslocamento UTC malformado. |
+| `invalidWeekend` | `configure()` | `weekend` não é um array de dias da semana nem `null`. |
 | `invalidZoneAliases` | `configure()` | `zoneAliases` não é um objeto simples nem `null`. |
 | `unknownLocale` | `locale()`, fábricas, `format()`, `monthNames()`, `weekdayNames()`, `configure()` | A tag de locale, lista de tags ou cabeçalho `Accept-Language` contém uma tag de idioma inválida. |
 | `unknownFormat` | `format()`, `monthNames()`, `weekdayNames()` | Especificação de formato ou opções `Intl` inválidas, estilo de duração ou rótulo sem suporte, ou tokens não reconhecidos ou colados fora de colchetes `[...]`. |

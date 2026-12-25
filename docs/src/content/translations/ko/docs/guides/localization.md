@@ -1,5 +1,5 @@
 ---
-source: 7b49470321d3
+source: "836df846fdd0"
 title: 현지화
 lede: 브라우저 기본 로케일, 앱 전역 설정, 값별 로케일, 단일 호출 재정의 중 실행 환경에 맞는 범위를 선택합니다.
 ---
@@ -179,6 +179,15 @@ const friday = date('2026-11-20');
 
 friday.locale('en-US').isWeekend(); // false
 friday.locale('ar-SA').isWeekend(); // true
+```
+
+모든 로케일에서 영업일 기준을 고정해야 하는 앱이라면 [`configure()`](/api/configure/)에 `weekend`를 설정하세요. `.locale()`로 다른 지역에 맞춰 포맷하는 값에도 그대로 적용됩니다. 영어 요일명이나 ISO 요일 번호 배열을 전달하고(주 7일을 모두 영업일로 보려면 `[]`), 다시 로케일을 따르게 하려면 `null`을 전달하세요.
+
+```js
+configure({ weekend: ['saturday', 'sunday'] });
+
+friday.locale('ar-SA').isWeekend(); // false
+configure({ weekend: null });
 ```
 
 ## 사용자 정의 요일명과 서수

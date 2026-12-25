@@ -1,5 +1,5 @@
 ---
-source: "7b49470321d3"
+source: "836df846fdd0"
 title: ローカライズ
 lede: ブラウザのデフォルトロケール、アプリ全体の設定、値ごとのロケール、呼び出し単位の上書きを使い分けます。
 ---
@@ -179,6 +179,15 @@ const friday = date('2026-11-20');
 
 friday.locale('en-US').isWeekend(); // false
 friday.locale('ar-SA').isWeekend(); // true
+```
+
+ロケールを問わず営業日のルールを固定したい場合は、[`configure()`](/api/configure/) で `weekend` を設定します。この設定は、`.locale()` で別の地域向けにフォーマットする値にも適用されます。英語の曜日名または ISO の曜日番号の配列を渡し（週7日すべてを営業日とする場合は `[]`）、ロケールに従う動作へ戻すには `null` を渡します。
+
+```js
+configure({ weekend: ['saturday', 'sunday'] });
+
+friday.locale('ar-SA').isWeekend(); // false
+configure({ weekend: null });
 ```
 
 ## 曜日名と序数のカスタマイズ

@@ -1,5 +1,5 @@
 ---
-source: "df57e2243cc3"
+source: "064fed63b726"
 title: CalendarDate
 lede: Una fecha de calendario sin hora del día ni zona horaria.
 ---
@@ -534,7 +534,7 @@ Las comprobaciones relativas al día aceptan una zona horaria opcional porque el
 |---|---|---|
 | `isToday(zone?)`, `isTomorrow(zone?)`, `isYesterday(zone?)` | `boolean` | Si esta fecha coincide con hoy, mañana o ayer en la zona indicada o configurada. |
 | `isPast(zone?)`, `isFuture(zone?)` | `boolean` | Si esta fecha es anterior o posterior a hoy en la zona indicada o configurada. |
-| `isWeekday()`, `isWeekend()` | `boolean` | Día laborable frente a fin de semana en el locale activo, como sábado y domingo en `en-US` o viernes y sábado en `ar-SA`. |
+| `isWeekday()`, `isWeekend()` | `boolean` | Día laborable frente a fin de semana según [`configure({ weekend })`](/api/configure/) o el locale activo, como sábado y domingo en `en-US` o viernes y sábado en `ar-SA`. |
 | `isLeapYear()` | `boolean` | Si el año de esta fecha tiene 366 días. |
 
 ## Medir intervalos

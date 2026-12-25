@@ -1,5 +1,5 @@
 ---
-source: "e011cab2c85c"
+source: "a9d960e3b502"
 title: configure()
 lede: Leia ou atualize padrões globais do processo para fuso horário, locale, início da semana, formatos, nomes de dias da semana, ordinais e plugins.
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// restaura o fuso do runtime, o locale do runtime e o início de semana do locale
-configure({ zone: null, locale: null, weekStart: null });
+// restaura o fuso do runtime, o locale do runtime e as regras de semana do locale
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **Parâmetros**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: Primeiro dia da semana para limites semanais e `weekdayNames()`, como nome em inglês ou número de 1 (segunda-feira) a 7 (domingo), seguindo o locale ativo quando ausente ou `null`.
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "Dias de fim de semana usados por `isWeekend()`, `isWeekday()` e `DateRange.count('weekdays' | 'weekends')`. Prevalece sobre `.locale()` de cada instância; passe `[]` para nenhum dia de fim de semana ou `null` para seguir o locale."
+      description: "Dias de fim de semana usados por `isWeekend()`, `isWeekday()` e `DateRange.count('weekdays' | 'weekends')`. Quando definidos, prevalecem sobre o `.locale()` de cada instância; passe `[]` para não ter dias de fim de semana ou `null` para seguir o locale."
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: "Rótulos personalizados de dias da semana indexados por idioma, largura (`narrow`, `short` ou `long`) e nome do dia em inglês, com tags regionais sobrepondo o idioma base e valor vazio restaurando os nomes do runtime."

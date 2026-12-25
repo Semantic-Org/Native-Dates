@@ -1,5 +1,5 @@
 ---
-source: "e011cab2c85c"
+source: "a9d960e3b502"
 title: configure()
 lede: タイムゾーン、ロケール、週の開始曜日、フォーマット、トークン名、プラグインのプロセス共通デフォルトを読み取り・更新します。
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// 実行環境のタイムゾーン・ロケール、およびロケールの週の開始曜日にリセット
-configure({ zone: null, locale: null, weekStart: null });
+// 実行環境のタイムゾーン・ロケール、およびロケールの週のルールにリセット
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **引数**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: "週の境界と `weekdayNames()` の基準となる週の開始曜日（月曜を1、日曜を7とする数値、または英語の曜日名）。未設定または `null` の場合はアクティブなロケールを適用。"
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "`isWeekend()`、`isWeekday()`、`DateRange.count('weekdays' | 'weekends')` で使う週末の曜日。設定時はインスタンスの `.locale()` より優先され、`[]` で週末なし、`null` でロケール準拠に戻ります。"
+      description: "`isWeekend()`、`isWeekday()`、`DateRange.count('weekdays' | 'weekends')` で使う週末の曜日。設定時はインスタンスの `.locale()` より優先され、`[]` で週末なし、`null` でロケール準拠にリセット。"
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: "言語、幅（`narrow`、`short`、`long`）、および英語の曜日名をキーとするカスタム曜日ラベル。地域付きタグは基本言語の設定に重ねて適用され、空の値を渡すと実行環境のラベルにリセット。"

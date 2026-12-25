@@ -1,5 +1,5 @@
 ---
-source: e011cab2c85c
+source: "a9d960e3b502"
 title: configure()
 lede: 시간대, 로케일, 주 시작 요일, 포맷, 토큰 이름, 플러그인의 프로세스 전역 기본값을 읽거나 변경합니다.
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// 런타임 시간대, 런타임 로케일, 로케일 기준 주 시작 요일로 복원
-configure({ zone: null, locale: null, weekStart: null });
+// 런타임 시간대, 런타임 로케일, 로케일 기준 주 시작 요일과 주말로 복원
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **매개변수**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: "주 경계와 `weekdayNames()`에 사용할 주 시작 요일(영어 요일명 또는 월요일 `1`부터 일요일 `7`까지의 ISO 숫자). 미지정이거나 `null`이면 활성 로케일을 따릅니다."
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "`isWeekend()`, `isWeekday()`, `DateRange.count('weekdays' | 'weekends')`에서 사용하는 주말 요일. 설정 시 인스턴스 `.locale()`보다 우선하며, `[]`은 주말 없음, `null`은 활성 로케일을 따릅니다."
+      description: "`isWeekend()`, `isWeekday()`, `DateRange.count('weekdays' | 'weekends')`에서 사용하는 주말 요일. 설정 시 인스턴스 `.locale()`보다 우선합니다. `[]`을 전달하면 주말이 없는 것으로 처리하고, `null`을 전달하면 활성 로케일을 따릅니다."
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: "로케일 태그, 너비(`narrow`, `short`, `long`), 영어 요일명 순으로 키를 구성한 사용자 지정 요일 레이블. 지역 로케일 태그는 기본 언어 로케일 설정 위에 덧씌워지며, 빈 값이나 `null`을 전달하면 런타임 기본 이름으로 복원합니다."

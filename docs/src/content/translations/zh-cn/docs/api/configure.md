@@ -1,5 +1,5 @@
 ---
-source: "e011cab2c85c"
+source: "a9d960e3b502"
 title: configure()
 lede: 读取或更新进程级的时区、区域、周起始日、自定义格式、星期与序数名称及插件默认配置。
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// 重置回运行时默认时区、默认区域以及该区域的周起始日
-configure({ zone: null, locale: null, weekStart: null });
+// 重置回运行时默认时区、默认区域以及该区域的周规则
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **参数**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: 周边界与 `weekdayNames()` 的每周起始日，从 1（周一）到 7（周日）。未设置或传入 `null` 时遵循当前区域。
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "`isWeekend()`、`isWeekday()` 与 `DateRange.count('weekdays' | 'weekends')` 使用的周末日期。设置后优先于实例的 `.locale()`；传入 `[]` 表示无周末，传入 `null` 恢复遵循区域设置。"
+      description: "`isWeekend()`、`isWeekday()` 与 `DateRange.count('weekdays' | 'weekends')` 使用的周末日。设置后优先于实例的 `.locale()`；传入 `[]` 表示无周末，传入 `null` 恢复遵循区域设置。"
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: "按语言、宽度（`narrow`、`short` 或 `long`）与英文星期名索引的自定义星期标签。地区标签会叠加在基础语言之上，传空值可恢复运行时默认名称。"

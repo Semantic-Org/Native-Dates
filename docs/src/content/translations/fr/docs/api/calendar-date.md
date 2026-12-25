@@ -1,5 +1,5 @@
 ---
-source: df57e2243cc3
+source: "064fed63b726"
 title: CalendarDate
 lede: Une date calendaire sans heure du jour ni fuseau horaire.
 ---
@@ -534,7 +534,7 @@ Les vérifications de jour relatif acceptent un fuseau horaire optionnel, car le
 |---|---|---|
 | `isToday(zone?)`, `isTomorrow(zone?)`, `isYesterday(zone?)` | `boolean` | Indique si cette date correspond à aujourd’hui, demain ou hier dans le fuseau horaire indiqué ou configuré. |
 | `isPast(zone?)`, `isFuture(zone?)` | `boolean` | Indique si cette date est antérieure ou postérieure à aujourd’hui dans le fuseau horaire indiqué ou configuré. |
-| `isWeekday()`, `isWeekend()` | `boolean` | Jour ouvré ou jour de week-end selon la locale active, comme samedi et dimanche en `en-US` ou vendredi et samedi en `ar-SA`. |
+| `isWeekday()`, `isWeekend()` | `boolean` | Jour ouvré ou jour de week-end selon [`configure({ weekend })`](/api/configure/) ou la locale active, comme samedi et dimanche en `en-US` ou vendredi et samedi en `ar-SA`. |
 | `isLeapYear()` | `boolean` | Indique si l’année de cette date compte 366 jours. |
 
 ## Mesurer des écarts

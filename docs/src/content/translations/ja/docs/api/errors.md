@@ -1,5 +1,5 @@
 ---
-source: "cd25f69b961f"
+source: "70728d4ab52b"
 title: エラー
 lede: 不正な入力や未対応の操作は、機械判読可能なコードを持つ標準の Error をスローします。
 ---
@@ -115,6 +115,7 @@ loose モードが `null` を返すのは、入力値そのものを読み取れ
 | `unknownSetting` | `configure()` | `configure()` に渡された設定キーが認識できない。 |
 | `unknownWidth` | `configure()` | `weekdayNames` の項目で幅が `narrow`・`short`・`long` 以外になっている、または幅が省略されている。 |
 | `unknownZone` | ファクトリー関数、`in()`、`configure()` | 未知の IANA タイムゾーン ID、文字列以外のゾーン指定、または不正な形式の UTC オフセット。 |
+| `invalidWeekend` | `configure()` | `weekend` が曜日の配列でも `null` でもない。 |
 | `invalidZoneAliases` | `configure()` | `zoneAliases` がプレーンオブジェクトでも `null` でもない。 |
 | `unknownLocale` | `locale()`、ファクトリー関数、`format()`、`monthNames()`、`weekdayNames()`、`configure()` | ロケールタグ、タグ配列、または `Accept-Language` ヘッダーに不正な言語タグが含まれている。 |
 | `unknownFormat` | `format()`, `monthNames()`, `weekdayNames()` | 不正なフォーマット指定や `Intl` オプション、未対応の期間・ラベルスタイル、または角括弧 `[...]` の外にある未認識もしくは連結されたトークン。 |
