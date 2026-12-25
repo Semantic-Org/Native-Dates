@@ -1,5 +1,5 @@
 ---
-source: "cd25f69b961f"
+source: "70728d4ab52b"
 title: Errores
 lede: Toda entrada no válida u operación no admitida lanza un Error estándar con un código legible por máquina.
 ---
@@ -115,6 +115,7 @@ Los errores de rango indican que un valor no se puede interpretar, queda fuera d
 | `unknownSetting` | `configure()` | La clave de configuración pasada a `configure()` no existe. |
 | `unknownWidth` | `configure()` | Una entrada de `weekdayNames` indica una anchura distinta de `narrow`, `short` o `long`, o la omite. |
 | `unknownZone` | Funciones de fábrica, `in()`, `configure()` | Identificador IANA desconocido, zona que no es una cadena o desplazamiento UTC mal formado. |
+| `invalidWeekend` | `configure()` | `weekend` no es un array de días de la semana ni `null`. |
 | `invalidZoneAliases` | `configure()` | `zoneAliases` no es un objeto plano ni `null`. |
 | `unknownLocale` | `locale()`, funciones de fábrica, `format()`, `monthNames()`, `weekdayNames()`, `configure()` | La etiqueta de locale, lista de etiquetas o encabezado `Accept-Language` contiene una etiqueta de locale no válida. |
 | `unknownFormat` | `format()`, `monthNames()`, `weekdayNames()` | Especificación de formato u opciones de `Intl` no válidas, estilo de duración o etiqueta no admitido, o tokens no reconocidos o pegados fuera de corchetes `[...]`. |

@@ -1,5 +1,5 @@
 ---
-source: "62b87452c7ee"
+source: "2cf212020c94"
 title: DateTime
 lede: Um instante específico no tempo, visto em um fuso horário.
 ---
@@ -643,7 +643,7 @@ Verificações sem argumentos avaliadas no fuso horário da instância:
 |---|---|---|
 | `isPast()`, `isFuture()` | `boolean` | Se este instante é anterior ou posterior ao instante atual. |
 | `isToday()`, `isTomorrow()`, `isYesterday()` | `boolean` | Se a data de calendário local corresponde a hoje, amanhã ou ontem neste fuso horário. |
-| `isWeekday()`, `isWeekend()` | `boolean` | Dia útil ou fim de semana no locale ativo, como sábado e domingo em `en-US` ou sexta e sábado em `ar-SA`. |
+| `isWeekday()`, `isWeekend()` | `boolean` | Dia útil ou fim de semana conforme [`configure({ weekend })`](/api/configure/) ou o locale ativo, como sábado e domingo em `en-US` ou sexta e sábado em `ar-SA`. |
 | `isLeapYear()` | `boolean` | Se o ano local é bissexto. |
 
 ## Medição de tempo

@@ -1,5 +1,5 @@
 ---
-source: "7b49470321d3"
+source: "836df846fdd0"
 title: 本地化
 lede: 按运行场景灵活选择浏览器默认语言、全局应用配置、值级语言环境或单次调用覆盖。
 ---
@@ -179,6 +179,15 @@ const friday = date('2026-11-20');
 
 friday.locale('en-US').isWeekend(); // false
 friday.locale('ar-SA').isWeekend(); // true
+```
+
+如果应用需要在所有语言环境下使用固定的工作日规则，请在 [`configure()`](/api/configure/) 中设置 `weekend`；即使是通过 `.locale()` 按其他地区格式化的值，也会遵循该设置。传入由英文星期名称或 ISO 星期编号组成的数组（传入 `[]` 表示一周七天都是工作日），传入 `null` 则恢复跟随语言环境：
+
+```js
+configure({ weekend: ['saturday', 'sunday'] });
+
+friday.locale('ar-SA').isWeekend(); // false
+configure({ weekend: null });
 ```
 
 ## 自定义星期名称与序数

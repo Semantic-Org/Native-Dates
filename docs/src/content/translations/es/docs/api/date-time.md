@@ -1,5 +1,5 @@
 ---
-source: "62b87452c7ee"
+source: "2cf212020c94"
 title: DateTime
 lede: Un instante concreto en el tiempo, visto en una zona horaria.
 ---
@@ -643,7 +643,7 @@ Comprobaciones sin argumentos evaluadas en la zona horaria de la instancia:
 |---|---|---|
 | `isPast()`, `isFuture()` | `boolean` | Si este instante es anterior o posterior al momento actual. |
 | `isToday()`, `isTomorrow()`, `isYesterday()` | `boolean` | Si la fecha de calendario local coincide con hoy, mañana o ayer en esta zona. |
-| `isWeekday()`, `isWeekend()` | `boolean` | Día laborable frente a fin de semana en el locale activo, como sábado y domingo en `en-US` o viernes y sábado en `ar-SA`. |
+| `isWeekday()`, `isWeekend()` | `boolean` | Día laborable frente a fin de semana según [`configure({ weekend })`](/api/configure/) o el locale activo, como sábado y domingo en `en-US` o viernes y sábado en `ar-SA`. |
 | `isLeapYear()` | `boolean` | Si el año local es bisiesto. |
 
 ## Medir el tiempo

@@ -1,5 +1,5 @@
 ---
-source: 62b87452c7ee
+source: "2cf212020c94"
 title: DateTime
 lede: 특정 시간대 기준으로 표현한 한 시점의 날짜와 시각.
 ---
@@ -643,7 +643,7 @@ lateUtc.isSame(la, 'day'); // false (UTC 기준 11월 17일과 11월 16일)
 |---|---|---|
 | `isPast()`, `isFuture()` | `boolean` | 이 시점이 현재 시점보다 과거인지 또는 미래인지 여부. |
 | `isToday()`, `isTomorrow()`, `isYesterday()` | `boolean` | 현지 달력 날짜가 이 시간대의 오늘·내일·어제와 일치하는지 여부. |
-| `isWeekday()`, `isWeekend()` | `boolean` | 활성 로케일 기준 평일·주말 여부(예: `en-US`는 토·일, `ar-SA`는 금·토). |
+| `isWeekday()`, `isWeekend()` | `boolean` | [`configure({ weekend })`](/api/configure/) 설정 또는 활성 로케일 기준 평일·주말 여부(예: `en-US`는 토·일, `ar-SA`는 금·토). |
 | `isLeapYear()` | `boolean` | 현지 연도가 윤년인지 여부. |
 
 ## 기간과 범위 측정

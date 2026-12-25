@@ -1,5 +1,5 @@
 ---
-source: "df57e2243cc3"
+source: "064fed63b726"
 title: CalendarDate
 lede: 時刻もタイムゾーンも持たないカレンダー日付。
 ---
@@ -534,7 +534,7 @@ wed.isSame('2026-09-06', 'week', 'monday'); // false
 |---|---|---|
 | `isToday(zone?)`, `isTomorrow(zone?)`, `isYesterday(zone?)` | `boolean` | 指定または設定済みのタイムゾーンで、この日付が今日・明日・昨日と一致するか。 |
 | `isPast(zone?)`, `isFuture(zone?)` | `boolean` | 指定または設定済みのタイムゾーンで、この日付が今日より過去か未来か。 |
-| `isWeekday()`, `isWeekend()` | `boolean` | 適用中のロケールで平日か週末か（`en-US` では土日、`ar-SA` では金土など）。 |
+| `isWeekday()`, `isWeekend()` | `boolean` | [`configure({ weekend })`](/api/configure/) の設定または適用中のロケールに基づく平日・週末の判定（`en-US` では土日、`ar-SA` では金土など）。 |
 | `isLeapYear()` | `boolean` | この日付の年が366日あるうるう年かどうか。 |
 
 ## 期間の計測

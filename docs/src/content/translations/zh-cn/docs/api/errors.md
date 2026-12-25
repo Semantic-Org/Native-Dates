@@ -1,5 +1,5 @@
 ---
-source: "cd25f69b961f"
+source: "70728d4ab52b"
 title: 错误
 lede: 所有无效输入或不支持的操作都会抛出带有机器可读错误码的标准 Error。
 ---
@@ -115,6 +115,7 @@ duration('whenever', { loose: true }); // null
 | `unknownSetting` | `configure()` | 传给 `configure()` 的配置键无法识别。 |
 | `unknownWidth` | `configure()` | `weekdayNames` 条目指定了 `narrow`、`short`、`long` 之外的宽度，或缺少宽度键。 |
 | `unknownZone` | 工厂函数、`in()`、`configure()` | 未知的 IANA 时区标识、非字符串时区，或格式错误的 UTC 偏移量。 |
+| `invalidWeekend` | `configure()` | `weekend` 既不是星期数组也不是 `null`。 |
 | `invalidZoneAliases` | `configure()` | `zoneAliases` 既不是普通对象也不是 `null`。 |
 | `unknownLocale` | `locale()`、工厂函数、`format()`、`monthNames()`、`weekdayNames()`、`configure()` | 区域标签、标签列表或 `Accept-Language` 请求头包含无效的语言标签。 |
 | `unknownFormat` | `format()`、`monthNames()`、`weekdayNames()` | 无效的格式说明或 `Intl` 选项、不支持的时长或标签样式，或方括号 `[...]` 外存在无法识别或粘连的占位符。 |

@@ -1,5 +1,5 @@
 ---
-source: e011cab2c85c
+source: "a9d960e3b502"
 title: configure()
 lede: Lire ou mettre à jour les valeurs par défaut globales du processus pour le fuseau horaire, la locale, le début de semaine, les formats, les libellés de jetons et les plugins.
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// réinitialise vers le fuseau horaire et la locale de l’environnement, et le début de semaine de la locale
-configure({ zone: null, locale: null, weekStart: null });
+// réinitialise vers le fuseau horaire et la locale de l’environnement, et les règles de semaine de la locale
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **Paramètres**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: Premier jour de la semaine pour les bornes de semaine et `weekdayNames()`, en nom de jour en anglais ou entier de 1 pour lundi à 7 pour dimanche, ou `null` pour suivre la locale active.
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "Jours de week-end utilisés par `isWeekend()`, `isWeekday()` et `DateRange.count('weekdays' | 'weekends')`. Prend le pas sur `.locale()` par instance ; passez `[]` pour aucun jour de week-end ou `null` pour suivre la locale."
+      description: "Jours de week-end utilisés par `isWeekend()`, `isWeekday()` et `DateRange.count('weekdays' | 'weekends')`. Une fois définis, ils prennent le pas sur le `.locale()` de chaque instance ; passez `[]` pour n’avoir aucun jour de week-end ou `null` pour suivre la locale."
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: "Libellés de jours personnalisés indexés par étiquette de locale, largeur (`narrow`, `short` ou `long`) et nom de jour en anglais, les étiquettes régionales se superposant à leur locale de base et une valeur vide rétablissant les noms de l’environnement."

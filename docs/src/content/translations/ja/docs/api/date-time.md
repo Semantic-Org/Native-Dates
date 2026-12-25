@@ -1,5 +1,5 @@
 ---
-source: "62b87452c7ee"
+source: "2cf212020c94"
 title: DateTime
 lede: あるタイムゾーンから見た特定の時点。
 ---
@@ -643,7 +643,7 @@ lateUtc.isSame(la, 'day'); // false（UTC では11月17日と11月16日）
 |---|---|---|
 | `isPast()`, `isFuture()` | `boolean` | この瞬間が現在より過去か未来か。 |
 | `isToday()`, `isTomorrow()`, `isYesterday()` | `boolean` | このタイムゾーンにおけるカレンダー日付が今日・明日・昨日と一致するか。 |
-| `isWeekday()`, `isWeekend()` | `boolean` | 適用中のロケールで平日か週末か（`en-US` では土日、`ar-SA` では金土など）。 |
+| `isWeekday()`, `isWeekend()` | `boolean` | [`configure({ weekend })`](/api/configure/) の設定または適用中のロケールに基づく平日・週末の判定（`en-US` では土日、`ar-SA` では金土など）。 |
 | `isLeapYear()` | `boolean` | このタイムゾーンにおける年がうるう年かどうか。 |
 
 ## 時間の計測

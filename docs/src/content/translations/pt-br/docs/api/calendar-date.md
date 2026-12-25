@@ -1,5 +1,5 @@
 ---
-source: "df57e2243cc3"
+source: "064fed63b726"
 title: CalendarDate
 lede: Uma data de calendário sem horário e sem fuso horário.
 ---
@@ -534,7 +534,7 @@ Verificações relativas de dia aceitam um fuso horário opcional, pois qual dia
 |---|---|---|
 | `isToday(zone?)`, `isTomorrow(zone?)`, `isYesterday(zone?)` | `boolean` | Se esta data corresponde a hoje, amanhã ou ontem no fuso horário informado ou configurado. |
 | `isPast(zone?)`, `isFuture(zone?)` | `boolean` | Se esta data é anterior ou posterior a hoje no fuso horário informado ou configurado. |
-| `isWeekday()`, `isWeekend()` | `boolean` | Dia útil ou fim de semana no locale ativo, como sábado e domingo em `en-US` ou sexta e sábado em `ar-SA`. |
+| `isWeekday()`, `isWeekend()` | `boolean` | Dia útil ou fim de semana conforme [`configure({ weekend })`](/api/configure/) ou o locale ativo, como sábado e domingo em `en-US` ou sexta e sábado em `ar-SA`. |
 | `isLeapYear()` | `boolean` | Se o ano desta data tem 366 dias. |
 
 ## Medição de períodos

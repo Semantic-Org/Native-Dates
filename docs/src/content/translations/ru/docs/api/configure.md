@@ -1,5 +1,5 @@
 ---
-source: e011cab2c85c
+source: "a9d960e3b502"
 title: configure()
 lede: Чтение и обновление глобальных значений по умолчанию для часового пояса, локали, начала недели, форматов, подписей токенов и плагинов.
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// сброс к часовому поясу среды, локали среды и началу недели локали
-configure({ zone: null, locale: null, weekStart: null });
+// сброс к часовому поясу среды, локали среды и правилам недели локали
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **Параметры**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: Первый день недели для границ недели и `weekdayNames()` — английское название дня недели или число от 1 (понедельник) до 7 (воскресенье). Если значение не задано или равно `null`, используется правило активной локали.
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "Выходные дни для `isWeekend()`, `isWeekday()` и `DateRange.count('weekdays' | 'weekends')`. При задании перекрывает `.locale()` экземпляра; передайте `[]`, чтобы убрать выходные, или `null`, чтобы следовать локали."
+      description: "Выходные дни для `isWeekend()`, `isWeekday()` и `DateRange.count('weekdays' | 'weekends')`. Если заданы, перекрывают `.locale()` экземпляра; передайте `[]`, чтобы убрать выходные, или `null`, чтобы следовать локали."
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: "Пользовательские подписи дней недели по тегу локали, ширине (`narrow`, `short` или `long`) и английскому названию дня недели. Региональные теги дополняют базовую локаль, а пустое значение восстанавливает системные названия."

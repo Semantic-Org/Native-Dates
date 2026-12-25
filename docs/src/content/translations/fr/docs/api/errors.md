@@ -1,5 +1,5 @@
 ---
-source: cd25f69b961f
+source: "70728d4ab52b"
 title: Erreurs
 lede: Chaque entrée invalide ou opération non prise en charge lève une Error standard dotée d’un code exploitable par programme.
 ---
@@ -115,6 +115,7 @@ Les erreurs `RangeError` indiquent qu’une valeur ne peut pas être analysée, 
 | `unknownSetting` | `configure()` | Clé de réglage passée à `configure()` non reconnue. |
 | `unknownWidth` | `configure()` | Une entrée de `weekdayNames` désigne une largeur autre que `narrow`, `short` ou `long`, ou omet la largeur. |
 | `unknownZone` | Fonctions fabriques, `in()`, `configure()` | Identifiant de fuseau horaire IANA inconnu, fuseau horaire non textuel ou décalage UTC mal formé. |
+| `invalidWeekend` | `configure()` | `weekend` n’est ni un tableau de jours de la semaine ni `null`. |
 | `invalidZoneAliases` | `configure()` | `zoneAliases` n’est ni un objet simple ni `null`. |
 | `unknownLocale` | `locale()`, fonctions fabriques, `format()`, `monthNames()`, `weekdayNames()`, `configure()` | L’étiquette de locale, la liste d’étiquettes ou l’en-tête `Accept-Language` contient une étiquette de locale BCP 47 invalide. |
 | `unknownFormat` | `format()`, `monthNames()`, `weekdayNames()` | Spécification de format ou options `Intl` invalides, style de durée ou de libellé non pris en charge ou encore jetons non reconnus ou collés en dehors des `[crochets]`. |

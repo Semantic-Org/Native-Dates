@@ -4,6 +4,8 @@ Note: To simplify versioning all subpackages like the polyfill and plugins are p
 
 ## v1.2.0 (2026-12-25)
 
+Merry Xmas!
+
 ### Requirements
 
 - Node 20 is now the minimum supported version for every package, declared in `engines`. Node 20–25 also need `@native-dates/polyfill` ([#140](https://github.com/Semantic-Org/Native-Dates/pull/140))

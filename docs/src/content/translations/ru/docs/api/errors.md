@@ -1,5 +1,5 @@
 ---
-source: cd25f69b961f
+source: "70728d4ab52b"
 title: Ошибки
 lede: Любой неверный ввод или неподдерживаемая операция выбрасывает стандартный объект Error с машиночитаемым кодом.
 ---
@@ -115,6 +115,7 @@ duration('whenever', { loose: true }); // null
 | `unknownSetting` | `configure()` | Нераспознанный ключ настройки в `configure()`. |
 | `unknownWidth` | `configure()` | Запись в `weekdayNames` указывает ширину, отличную от `narrow`, `short` и `long`, либо не задаёт ширину. |
 | `unknownZone` | Фабричные функции, `in()`, `configure()` | Неизвестный идентификатор часового пояса IANA, нестроковый пояс или некорректное смещение UTC. |
+| `invalidWeekend` | `configure()` | Значение `weekend` — не массив дней недели и не `null`. |
 | `invalidZoneAliases` | `configure()` | Значение `zoneAliases` — не простой объект и не `null`. |
 | `unknownLocale` | `locale()`, фабричные функции, `format()`, `monthNames()`, `weekdayNames()`, `configure()` | Тег локали, список тегов или заголовок `Accept-Language` содержит некорректный тег локали. |
 | `unknownFormat` | `format()`, `monthNames()`, `weekdayNames()` | Некорректная спецификация формата или опции `Intl`, неподдерживаемый стиль длительности или подписи либо нераспознанные или склеенные токены вне `[квадратных скобок]`. |

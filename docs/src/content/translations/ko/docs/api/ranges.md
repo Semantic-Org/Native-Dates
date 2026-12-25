@@ -1,5 +1,5 @@
 ---
-source: 9606dd7fa967
+source: "2c52626a6bcb"
 title: 범위
 lede: 포함 여부, 겹침 판별, 단위별 순회를 지원하는 두 날짜·시점·시각 사이의 구간.
 ---
@@ -363,7 +363,7 @@ timeRange('22:00', '02:00').every(1, 'hour').map(String);
 dateRange.count(kind?): number
 ```
 
-중간 날짜 인스턴스를 생성하지 않고 [`DateRange`](#daterange) 안의 달력 일수를 셉니다. `'days'`(기본값), `'weekdays'`, `'weekends'`, 또는 `'mondays'` 같은 영어 요일명을 전달할 수 있으며, `'weekdays'`와 `'weekends'`는 활성 로케일의 주말 기준을 따릅니다.
+중간 날짜 인스턴스를 생성하지 않고 [`DateRange`](#daterange) 안의 달력 일수를 셉니다. `'days'`(기본값), `'weekdays'`, `'weekends'`, 또는 `'mondays'` 같은 영어 요일명을 전달할 수 있습니다. `'weekdays'`와 `'weekends'`는 [`configure({ weekend })`](/api/configure/)가 설정되어 있으면 그 값을, 아니면 활성 로케일의 주말 기준을 따릅니다.
 
 **매개변수**
 

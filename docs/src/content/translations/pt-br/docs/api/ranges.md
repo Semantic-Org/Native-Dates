@@ -1,5 +1,5 @@
 ---
-source: "9606dd7fa967"
+source: "2c52626a6bcb"
 title: Intervalos
 lede: Intervalos entre duas datas, instantes ou horas do dia, com verificação de inclusão, sobreposição e iteração.
 ---
@@ -363,7 +363,7 @@ timeRange('22:00', '02:00').every(1, 'hour').map(String);
 dateRange.count(kind?): number
 ```
 
-Conta os dias de calendário dentro de um [`DateRange`](#daterange) sem alocar instâncias intermediárias de data. Passe `'days'` (padrão), `'weekdays'`, `'weekends'` ou um nome de dia da semana em inglês, como `'mondays'`. `'weekdays'` e `'weekends'` seguem os dias de fim de semana do locale ativo.
+Conta os dias de calendário dentro de um [`DateRange`](#daterange) sem alocar instâncias intermediárias de data. Passe `'days'` (padrão), `'weekdays'`, `'weekends'` ou um nome de dia da semana em inglês, como `'mondays'`. `'weekdays'` e `'weekends'` seguem [`configure({ weekend })`](/api/configure/) quando definido ou, caso contrário, os dias de fim de semana do locale ativo.
 
 **Parâmetros**
 

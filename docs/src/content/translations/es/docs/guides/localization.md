@@ -1,5 +1,5 @@
 ---
-source: "7b49470321d3"
+source: "836df846fdd0"
 title: Localización
 lede: Elige entre el locale del navegador, una configuración global de la aplicación, un locale en cada valor o un ajuste puntual por llamada.
 ---
@@ -179,6 +179,15 @@ const friday = date('2026-11-20');
 
 friday.locale('en-US').isWeekend(); // false
 friday.locale('ar-SA').isWeekend(); // true
+```
+
+Configura `weekend` en [`configure()`](/api/configure/) cuando una aplicación necesite reglas fijas de días laborables en todos los locales, incluso para valores formateados con `.locale()` para otra región. Pasa un array con nombres de días en inglés o números ISO (o `[]` para una semana laboral de siete días), y pasa `null` para volver a seguir el locale:
+
+```js
+configure({ weekend: ['saturday', 'sunday'] });
+
+friday.locale('ar-SA').isWeekend(); // false
+configure({ weekend: null });
 ```
 
 ## Nombres de días de la semana y ordinales personalizados

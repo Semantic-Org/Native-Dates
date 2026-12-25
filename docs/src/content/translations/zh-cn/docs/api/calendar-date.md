@@ -1,5 +1,5 @@
 ---
-source: "df57e2243cc3"
+source: "064fed63b726"
 title: CalendarDate
 lede: 不含时钟时间与时区的日历日期。
 ---
@@ -534,7 +534,7 @@ wed.isSame('2026-09-06', 'week', 'monday'); // false
 |---|---|---|
 | `isToday(zone?)`、`isTomorrow(zone?)`、`isYesterday(zone?)` | `boolean` | 该日期在指定或配置时区下是否为今天、明天或昨天。 |
 | `isPast(zone?)`、`isFuture(zone?)` | `boolean` | 该日期在指定或配置时区下是否早于或晚于今天。 |
-| `isWeekday()`、`isWeekend()` | `boolean` | 按当前区域设置是否为工作日或周末，例如 `en-US` 的周六、周日，或 `ar-SA` 的周五、周六。 |
+| `isWeekday()`、`isWeekend()` | `boolean` | 按 [`configure({ weekend })`](/api/configure/) 或当前区域设置判断是否为工作日或周末，例如 `en-US` 的周六、周日，或 `ar-SA` 的周五、周六。 |
 | `isLeapYear()` | `boolean` | 该日期所在年份是否有 366 天。 |
 
 ## 度量跨度

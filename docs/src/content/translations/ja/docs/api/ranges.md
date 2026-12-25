@@ -1,5 +1,5 @@
 ---
-source: "9606dd7fa967"
+source: "2c52626a6bcb"
 title: 範囲
 lede: 2つの日付・時点・時刻の間の範囲。包含判定、重複判定、反復処理に対応します。
 ---
@@ -363,7 +363,7 @@ timeRange('22:00', '02:00').every(1, 'hour').map(String);
 dateRange.count(kind?): number
 ```
 
-中間の日付インスタンスを生成せずに、[`DateRange`](#daterange) 内のカレンダー日数を数えます。引数には `'days'`（デフォルト）、`'weekdays'`、`'weekends'`、または `'mondays'` のような英語の曜日名（複数形）を渡せます。`'weekdays'` と `'weekends'` は現在のロケールの週末定義に従います。
+中間の日付インスタンスを生成せずに、[`DateRange`](#daterange) 内のカレンダー日数を数えます。引数には `'days'`（デフォルト）、`'weekdays'`、`'weekends'`、または `'mondays'` のような英語の曜日名（複数形）を渡せます。`'weekdays'` と `'weekends'` は、[`configure({ weekend })`](/api/configure/) の設定があればそれに、なければ現在のロケールの週末定義に従います。
 
 **引数**
 

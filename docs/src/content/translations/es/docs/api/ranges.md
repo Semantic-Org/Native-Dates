@@ -1,5 +1,5 @@
 ---
-source: "9606dd7fa967"
+source: "2c52626a6bcb"
 title: Rangos
 lede: Intervalos entre dos fechas, instantes u horas del día, con comprobación de inclusión, solapamiento e iteración por pasos.
 ---
@@ -363,7 +363,7 @@ timeRange('22:00', '02:00').every(1, 'hour').map(String);
 dateRange.count(kind?): number
 ```
 
-Cuenta los días de calendario dentro de un [`DateRange`](#daterange) sin crear instancias intermedias de fechas. Pasa `'days'` (valor predeterminado), `'weekdays'`, `'weekends'` o un nombre de día de la semana en inglés como `'mondays'`. Tanto `'weekdays'` como `'weekends'` siguen los días de fin de semana del locale activo.
+Cuenta los días de calendario dentro de un [`DateRange`](#daterange) sin crear instancias intermedias de fechas. Pasa `'days'` (valor predeterminado), `'weekdays'`, `'weekends'` o un nombre de día de la semana en inglés como `'mondays'`. Tanto `'weekdays'` como `'weekends'` siguen [`configure({ weekend })`](/api/configure/) si está definido o, en caso contrario, los días de fin de semana del locale activo.
 
 **Parámetros**
 

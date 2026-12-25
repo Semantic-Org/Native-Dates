@@ -1,5 +1,5 @@
 ---
-source: e011cab2c85c
+source: "a9d960e3b502"
 title: configure()
 lede: قراءة أو تحديث الإعدادات الافتراضية على مستوى العملية للمنطقة الزمنية والإعداد المحلي وبداية الأسبوع والتنسيقات وأسماء الرموز والإضافات.
 ---
@@ -29,12 +29,13 @@ datetime('2026-11-16T17:30:00Z').zone; // 'Europe/Berlin'
 date('2026-11-18').startOf('week').toString(); // '2026-11-16'
 configure().weekStart; // undefined
 
-configure({ weekStart: 'sunday' });
+configure({ weekStart: 'sunday', weekend: ['saturday', 'sunday'] });
 date('2026-11-18').startOf('week').toString(); // '2026-11-15'
 configure().weekStart; // 7
+configure().weekend; // [6, 7]
 
-// إعادة الضبط إلى المنطقة الزمنية والإعداد المحلي لبيئة التشغيل وبداية الأسبوع وفق الإعداد المحلي
-configure({ zone: null, locale: null, weekStart: null });
+// إعادة الضبط إلى المنطقة الزمنية والإعداد المحلي لبيئة التشغيل وقواعد الأسبوع وفق الإعداد المحلي
+configure({ zone: null, locale: null, weekStart: null, weekend: null });
 ```
 
 **المعاملات**
@@ -55,7 +56,7 @@ configure({ zone: null, locale: null, weekStart: null });
       description: اليوم الأول في الأسبوع لحدود الأسابيع و`weekdayNames()`، باسم يوم من أيام الأسبوع بالإنجليزية أو رقم من 1 ليوم الاثنين حتى 7 ليوم الأحد؛ ويتبع عدم ضبطه أو تمرير `null` الإعداد المحلي النشط.
     - name: weekend
       type: readonly DayOfWeek[] | null
-      description: "أيام عطلة نهاية الأسبوع المستخدمة في `isWeekend()` و`isWeekday()` و`DateRange.count('weekdays' | 'weekends')`. يتغلب ضبطها على `.locale()` لكل مثيل؛ مرر `[]` لعدم وجود عطلة أو `null` لاتباع الإعداد المحلي."
+      description: "أيام عطلة نهاية الأسبوع المستخدمة في `isWeekend()` و`isWeekday()` و`DateRange.count('weekdays' | 'weekends')`. عند ضبطها تتقدّم على `.locale()` الخاص بكل كائن؛ مرّر `[]` لعدم وجود أيام عطلة، أو `null` لاتباع الإعداد المحلي."
     - name: weekdayNames
       type: "Record<Locale, { narrow?, short?, long? }> | null"
       description: تسميات مخصّصة لأيام الأسبوع مفهرسة بوسم الإعداد المحلي وعرض التسمية (`narrow` أو `short` أو `long`) واسم اليوم بالإنجليزية؛ وتتراكب الوسوم الإقليمية فوق وسم لغتها الأساسي، بينما تستعيد القيمة الفارغة أسماء بيئة التشغيل.
